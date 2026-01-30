@@ -11,12 +11,10 @@ const connection = mysql.createConnection({
     password: 'root',
     database: 'adpro'
 });
-
 connection.connect(error => {
     if (error) throw error;
     console.log("Conexión exitosa a la base de datos.");
 });
-
 app.get('/proyectos', (req, res) => {
     connection.query('SELECT * FROM proyectos', (error, results) => {
         if (error) throw error;
@@ -35,7 +33,6 @@ app.get('/usuarios', (req, res) => {
         res.json(results);
     });
 });
-
 app.post('/proyectos', (req, res) => {
     const nuevoProyecto = req.body;
     const query = 'INSERT INTO Proyectos (nombre, descripcion, destimados) VALUES (?, ?, ?)';
@@ -60,7 +57,6 @@ app.post('/usuarios', (req, res) => {
         res.status(201).send("Usuario añadido con éxito.");
     });
 });
-
 app.put('/proyectos/:id', (req, res) => {
     const { id } = req.params;
     const { nombre, descripcion, destimados } = req.body;
